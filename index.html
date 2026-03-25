@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letters For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card: rgba(255,255,255,0.8);
+      --shadow: 0 20px 40px rgba(77, 41, 24, 0.12);
+      --text: #6d4736;
+      --sub: #9a7562;
+      --accent: #c86b53;
+      --accent-dark: #a84f39;
+      --paper: #fffaf7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.95), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255,236,227,0.8), transparent 30%),
+        linear-gradient(135deg, #f9f4f1, #f6ece7, #f4e6de);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(200, 107, 83, 0.18);
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.1); opacity: 0; }
+    }
+
+    .intro {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .intro-card {
+      width: min(100%, 520px);
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 34px;
+      padding: 38px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 9vw, 4.4rem);
+      color: var(--accent-dark);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .open-btn,
+    .music-btn,
+    .close-btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.25s ease;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 26px;
+      border-radius: 999px;
+      box-shadow: 0 14px 26px rgba(168, 79, 57, 0.22);
+    }
+
+    .open-btn:hover,
+    .music-btn:hover,
+    .close-btn:hover,
+    .letter:hover {
+      transform: translateY(-3px);
+    }
+
+    .site {
+      display: none;
+      position: relative;
+      z-index: 2;
+      padding: 18px;
+    }
+
+    .container {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topbar {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.38);
+      border-bottom: 1px solid rgba(255,255,255,0.65);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e7b7a8;
+    }
+
+    .topbar-title {
+      font-size: .92rem;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .music-btn {
+      background: white;
+      color: var(--accent-dark);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 34px 22px 18px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 9vw, 5rem);
+      font-weight: 400;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--sub);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
+    .letters-section {
+      padding: 18px 22px 34px;
+    }
+
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .letter-card {
+      text-align: center;
+    }
+
+    .letter {
+      width: 100%;
+      aspect-ratio: 1.25 / 1;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      transition: 0.25s ease;
+      padding: 0;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 16px 20px rgba(156, 79, 54, 0.14));
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 12% 8% 8%;
+      background: linear-gradient(135deg, #de7558, #c85d42);
+      border-radius: 10px;
+    }
+
+    .env-top {
+      position: absolute;
+      top: 12%;
+      left: 8%;
+      width: 84%;
+      height: 46%;
+      background: linear-gradient(135deg, #e88165, #ca6245);
+      clip-path: polygon(0 0, 100% 0, 50% 88%);
+      border-radius: 10px 10px 0 0;
+      transform-origin: top;
+      transition: transform .5s ease;
+      z-index: 4;
+    }
+
+    .env-left,
+    .env-right,
+    .env-bottom {
+      position: absolute;
+      inset: 12% 8% 8%;
+      border-radius: 10px;
+      z-index: 3;
+    }
+
+    .env-left {
+      background: #d76f52;
+      clip-path: polygon(0 0, 0 100%, 55% 52%);
+    }
+
+    .env-right {
+      background: #cf6649;
+      clip-path: polygon(100% 0, 100% 100%, 45% 52%);
+    }
+
+    .env-bottom {
+      background: linear-gradient(135deg, #dc7758, #cc6144);
+      clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 30% 30%, #fff8ef, #e9d7c0);
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.8), 0 6px 12px rgba(0,0,0,0.08);
+      display: grid;
+      place-items: center;
+      font-size: .85rem;
+      color: #a67b58;
+      font-weight: 700;
+    }
+
+    .letter:hover .env-top {
+      transform: rotateX(180deg);
+    }
+
+    .letter-title {
+      margin-top: 10px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--accent-dark);
+    }
+
+    .letter-sub {
+      margin-top: 2px;
+      color: var(--sub);
+      font-size: .9rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(68, 42, 30, 0.4);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .modal-content {
+      width: min(100%, 920px);
+      background: var(--paper);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: #fff4ed;
+      border-bottom: 1px solid #f0dfd4;
+      gap: 12px;
+    }
+
+    .modal-top h3 {
+      color: var(--accent-dark);
+      font-size: 1.05rem;
+    }
+
+    .close-btn {
+      background: white;
+      color: var(--accent-dark);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-image {
+      min-height: 320px;
+      background: #f4ebe5;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-text {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(180deg, #fffaf7, #fff4ee);
+    }
+
+    .modal-text h4 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+
+    .modal-text p {
+      color: var(--text);
+      line-height: 2;
+      font-size: .98rem;
+      white-space: pre-line;
+    }
+
+    .footer-note {
+      padding: 0 22px 28px;
+      text-align: center;
+      color: var(--sub);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 900px) {
+      .letters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-image {
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site {
+        padding: 10px;
+      }
+
+      .container,
+      .intro-card,
+      .modal-content {
+        border-radius: 24px;
+      }
+
+      .hero {
+        padding: 28px 14px 12px;
+      }
+
+      .letters-section {
+        padding: 16px 14px 24px;
+      }
+
+      .letters-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .seal {
+        width: 48px;
+        height: 48px;
+        font-size: .78rem;
+      }
+
+      .letter-title {
+        font-size: 1.8rem;
+      }
+
+      .modal-text {
+        padding: 20px 16px;
+      }
+
+      .modal-text h4 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <section class="intro" id="intro">
+    <div class="intro-card">
+      <h1>Letters For You</h1>
+      <button type="button" class="open-btn" id="openLettersBtn">Open Your Letters 💌</button>
+    </div>
+  </section>
+
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="site" id="site">
+    <div class="container">
+      <div class="topbar">
+        <div class="dots"><span></span><span></span><span></span></div>
+       
+        <button type="button" class="music-btn" id="musicBtn">🎵 Play Music</button>
+      </div>
+
+      <section class="hero">
+        <h3>Letters For Her</h3>
+        <h2>Happy Birthday</h2>
+        
+      
+      </section>
+
+      <section class="letters-section">
+        <div class="letters-grid" id="lettersGrid"></div>
+      </section>
+
+      <div class="footer-note">
+</div>
+    </div>
+  </main>
+
+  <div class="modal" id="letterModal">
+    <div class="modal-content">
+      <div class="modal-top">
+        <h3 id="modalSmallTitle">Letter 1</h3>
+        <button type="button" class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalImg" src="" alt="Letter Image">
+        </div>
+        <div class="modal-text">
+          <h4 id="modalTitle">My Letter</h4>
+          <p id="modalMessage"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const letters = [
+      {
+        label: 'Letter 1',
+        sub: 'A sweet beginning',
+        image: 'photo1.jpeg',
+        title: 'To You 💌',
+        message: `Happy birthday, dear best
+
+Thank you for all the beautiful memories you’ve given me, every moment with you means so much. You will always be my bestest friend, someone who can never be replaced by anyone. You’re the one who makes me feel comfortable, safe, and truly understood. I’m really grateful for all the time we’ve spent together and for always being there for me no matter what.
+
+I hope this year brings you endless happiness, and all the love you deserve.`
+      },
+      
+       {
+  label: 'Letter 2',
+  sub: 'A warm wish',
+  image: 'photo2.jpeg',
+  title: 'To Your Heart',
+  message: `Your smile makes me truly happy, and even the smallest things I do for you that makes you happy that bring me so much joy. Thank you for everything you’ve done for me, it means more than I can ever express.
+
+I know you’ve been through so much, even if you hide it behind your smile. But I truly believe all that pain will fade away one day. Until then, please keep smiling and never let yourself feel down or alone… because I will always be there for you, especially in your hardest times.
+
+Stay strong, everything you wish for will come true soon. And no matter what, I’ll always be happy for you`
+
+      },
+      {
+        label: 'Letter 3',
+        sub: 'A little truth',
+        image: 'photo3.png',
+        title: 'What I Admire',
+        message: `I really miss you and the bond we shared, but I’m also happy that you are always with me as beautiful memories. I feel so lucky to have been a part of your life. The days I spent with you in college are something I will cherish forever, every day started with you, and ends with you.
+
+but now, It’s been a few weeks since I last saw you, but it already feels like a long time. Still, I will always remember your little smile, our conversations, and all the moments we shared.
+
+the most beautiful thing that happened to me was meeting you.no matter i will always stood behind you in your hardest times and the place you give in my heart will never replaced
+
+miss u more ..luv u always my dear BEST`
+      }
+    ];
+
+    const lettersGrid = document.getElementById('lettersGrid');
+    const modal = document.getElementById('letterModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalSmallTitle = document.getElementById('modalSmallTitle');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const openLettersBtn = document.getElementById('openLettersBtn');
+    const intro = document.getElementById('intro');
+    const site = document.getElementById('site');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    letters.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'letter-card';
+
+      card.innerHTML = `
+        <button type="button" class="letter" data-index="${index}">
+          <div class="envelope">
+            <div class="env-back"></div>
+            <div class="env-top"></div>
+            <div class="env-left"></div>
+            <div class="env-right"></div>
+            <div class="env-bottom"></div>
+            <div class="seal">❤</div>
+          </div>
+        </button>
+        <div class="letter-title">${item.label}</div>
+        <div class="letter-sub">${item.sub}</div>
+      `;
+
+      lettersGrid.appendChild(card);
+    });
+
+    function tryPlayMusic() {
+      if (!bgMusic) return;
+
+      bgMusic.muted = false;
+      bgMusic.volume = 1;
+
+      const playPromise = bgMusic.play();
+
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            musicBtn.textContent = '⏸ Pause Music';
+          })
+          .catch(() => {
+            musicBtn.textContent = '🎵 Play Music';
+            console.log('Music not started. Check song.mp3 file.');
+          });
+      }
+    }
+
+    function openWebsite() {
+      intro.style.display = 'none';
+      site.style.display = 'block';
+      tryPlayMusic();
+    }
+
+    function openLetter(index) {
+      const item = letters[index];
+      modalImg.src = item.image;
+      modalTitle.textContent = item.title;
+      modalSmallTitle.textContent = item.label;
+      modalMessage.textContent = item.message;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+
+      if (bgMusic.paused) {
+        tryPlayMusic();
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🎵 Play Music';
+      }
+    }
+
+    openLettersBtn.addEventListener('click', openWebsite);
+    musicBtn.addEventListener('click', toggleMusic);
+    closeModalBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    lettersGrid.addEventListener('click', function(e) {
+      const btn = e.target.closest('.letter');
+      if (!btn) return;
+      const index = Number(btn.dataset.index);
+      openLetter(index);
+    });
+
+    const hearts = document.getElementById('hearts');
+    function createHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.innerHTML = '❤';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (14 + Math.random() * 18) + 'px';
+      el.style.animationDuration = (6 + Math.random() * 4) + 's';
+      hearts.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
